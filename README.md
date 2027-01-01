@@ -1,6 +1,7 @@
 # Complete Abundancy Bound for Flat Unitary Multiperfect Numbers
 
 - **Author:** Udaybhansinh Rathod (ORCID: [0009-0005-5042-4586](https://orcid.org/0009-0005-5042-4586))
+- **DOI:** [10.5281/zenodo.25867263](https://doi.org/10.5281/zenodo.25867263)
 - **Portal:** [udayrathod.com/math](https://udayrathod.com/math)
 
 This directory contains a complete, self-contained, elementary proof bounding the abundancy of **flat unitary multiperfect numbers**:
