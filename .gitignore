@@ -1,0 +1,12 @@
+# Build artifacts & local caches
+*.aux
+*.log
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+.lake/
+node_modules/
+.DS_Store
+Thumbs.db
