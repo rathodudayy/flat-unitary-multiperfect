@@ -1,0 +1,34 @@
+name: Lean 4 Verification
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install elan and Lean 4.36.0
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Verify FlatUnitaryMultiperfect.lean
+        run: |
+          export PATH="$HOME/.elan/bin:$PATH"
+          lean --version
+          lean FlatUnitaryMultiperfect.lean
+          echo "Checking SHA-256:"
+          sha256sum FlatUnitaryMultiperfect.lean
+          echo "Checking for forbidden tokens:"
+          if grep -En '\b(sorry|admit|axiom|native_decide|unsafe|implemented_by|extern)\b' FlatUnitaryMultiperfect.lean | grep -Ev '^(--|/-|\s*\*|#print axioms|  only Lean|  This file|  zero )'; then
+            echo "Forbidden token detected!"
+            exit 1
+          fi
+          echo "Hygiene check passed."
