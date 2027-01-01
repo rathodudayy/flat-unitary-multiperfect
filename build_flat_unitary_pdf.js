@@ -312,7 +312,7 @@ const html = String.raw`<!DOCTYPE html>
 
 <h2>1. Introduction</h2>
 <p>Let $\sigma^*(n) = \sum_{d \mid n,\, \gcd(d,n/d)=1} d$ denote the sum of the positive unitary divisors of a positive integer $n$. Because $\sigma^*$ is multiplicative with $\sigma^*(p^e) = p^e + 1$ for every prime power $p^e$ ($e \ge 1$), it agrees with the ordinary sum-of-divisors function $\sigma$ on odd squarefree integers while replacing $2^{a+1} - 1$ by $2^a + 1$ at the $2$-adic factor. A positive integer $n$ is <em>unitary $k$-perfect</em> (or <em>unitary multiperfect of abundancy $k$</em>) if $\sigma^*(n) = kn$ for an integer $k \ge 1$.</p>
-<p>Following Broughan and Zhou [3, 5] and Rathod [4], a positive integer $n$ is called <em>flat</em> if</p>
+<p>Following Zhou [5], Basdekis [3], and Rathod [4], a positive integer $n$ is called <em>flat</em> if</p>
 $$n = 2^a m, \qquad a \ge 0,\quad m \ge 1 \text{ odd and squarefree.}$$
 <p>In 1989, S. W. Graham [1] proved that the only flat unitary $2$-perfect numbers are $6 = 2 \cdot 3$, $60 = 2^2 \cdot 3 \cdot 5$, and $87{,}360 = 2^6 \cdot 3 \cdot 5 \cdot 7 \cdot 13$. For $k \ge 3$, Hagis [2] showed that any unitary $k$-perfect number (flat or not) must be even, exceed $10^{102}$, and have at least $45$ distinct odd prime factors; no example is known.</p>
 
@@ -350,8 +350,8 @@ $$F(k) = \frac{F(2^a + 1)}{2^a} \prod_{p \in P} \rho(p).$$
 <div class="env">
   <span class="env-title">Lemma 2.2 (Tight Weierstrass Mersenne Bound, [4]).</span>
   <span class="env-body">For any finite set $M$ of Mersenne primes, excluding $2^{11} - 1 = 23 \cdot 89$ and bounding the tail $t - 1 \ge 16$ via the finite Weierstrass inequality $\prod_{j \in J}(1 - 2^{-j}) > 1 - 2^{-15} = 32767/32768$ gives
-  $$2 \prod_{p \in M} \rho(p) < \frac{3613}{625} = 5.7808 =: B.$$
-  Consequently, for any flat unitary $k$-perfect number $n = 2^a m$ ($a \ge 1$) and any finite subset $S \subseteq P$ of non-Mersenne primes,
+  $$2 \prod_{p \in M} \rho(p) < 2 \cdot 2 \cdot \frac{4}{3} \cdot \frac{16}{15} \cdot \frac{64}{63} \cdot \frac{4096}{4095} \cdot \frac{32768}{32767} < \frac{3613}{625} = 5.7808 =: B.$$
+  Consequently, combining with Lemma 2.1(1) and (4), for any flat unitary $k$-perfect number $n = 2^a m$ ($a \ge 1$) and any finite subset $S \subseteq P$ of non-Mersenne primes,
   $$F(k) < \frac{B}{2} \cdot \frac{F(2^a + 1)}{2^a} \prod_{p \in S} \rho(p) \le \frac{B}{2} \prod_{p \in S} \rho(p), \qquad \frac{B}{2} = \frac{3613}{1250} = 2.8904.$$
   If $3 \notin P$, omitting $\rho(3) = 2$ yields $F(k) < B/4 = 1.4452$.</span>
 </div>
@@ -449,7 +449,7 @@ SHA-256: A8635354F0913E6F117268099C984CCB1E6E426C1D2846415905926953C80BD9<br/>
 <h2>References</h2>
 <div class="bib">
   <p>[1] S. W. Graham, <em>Unitary perfect numbers with squarefree odd part</em>, Fibonacci Quart. <strong>27</strong> (1989), no. 4, 317&ndash;322.</p>
-  <p>[2] P. Hagis, Jr., <em>Lower bound for unitary multiperfect numbers</em>, Fibonacci Quart. <strong>22</strong> (1984), no. 2, 140&ndash;143.</p>
+  <p>[2] P. Hagis, Jr., <em>Lower bounds for unitary multiperfect numbers</em>, Fibonacci Quart. <strong>22</strong> (1984), no. 2, 140&ndash;143.</p>
   <p>[3] J. Basdekis, <em>A bound on the abundancy of flat multiperfect numbers</em>, Figshare preprint (December 2026), DOI: <a href="https://doi.org/10.6084/m9.figshare.35304808">10.6084/m9.figshare.35304808</a>.</p>
   <p>[4] U. Rathod, <em>Proof of Zhou's Conjecture on the Abundancy of Flat Multiperfect Numbers</em>, Zenodo (January 2027), DOI: <a href="https://doi.org/10.5281/zenodo.25865935">10.5281/zenodo.25865935</a>.</p>
   <p>[5] Q. Zhou, <em>Multiply perfect numbers of low abundancy</em>, Ph.D. thesis, University of Waikato (2010), Handle: <a href="https://hdl.handle.net/10289/4138">10289/4138</a>.</p>
