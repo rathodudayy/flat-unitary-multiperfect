@@ -23,7 +23,7 @@ const bars = [
   { label: "Step 6: p\u2082 = 47, q  (5 | q+1)", val: H * (16 / 23) * (8 / 9), color: "#6d28d9" },
   { label: "Step 3: p = 41  (3/5)", val: H * (3 / 5), color: "#475569" },
   { label: "Step 6: p\u2082 = 11, r = q  (110 | q+1)", val: H * (4 / 5) * (20 / 27), color: "#b45309" },
-  { label: "Step 4: 5 \u2209 Q  (Q \u2287 {11, 23})", val: H * (4 / 5) * (8 / 11), color: "#047857" },
+  { label: "Step 4: 5 \u2209 Q  (max {11, 23})", val: H * (4 / 5) * (8 / 11), color: "#047857" },
   { label: "Step 3: p = 29  (4/7)", val: H * (4 / 7), color: "#4f46e5" },
   { label: "Step 1 & 3: 3 \u2224 m  /  9 | (p+1)  (1/2)", val: H * (1 / 2), color: "#64748b" }
 ];
@@ -340,7 +340,7 @@ $$F(k) = \frac{F(2^a + 1)}{2^a} \prod_{p \in P} \rho(p).$$
   <span class="env-body">
     <ol style="margin:3pt 0 0 16pt;">
       <li>If $x \ge 3$ is odd, then $F(x) \le x - 1$. In particular, for every $a \ge 1$, $F(2^a + 1) \le 2^a$.</li>
-      <li>If $x$ is odd and $q \ge 3$ is an odd prime with $q \mid x$ and $x > q$, then $q F(x) \le (q - 1)(x - q)$. In particular, if $x = 2^a + 1 > q$, then $F(2^a + 1)/2^a < (q - 1)/q$.</li>
+      <li>If $x$ is odd and $q \ge 3$ is an odd prime with $q \mid x$ and $x > q$, then writing $x = qy$ ($y \ge 3$ odd) yields $F(x) = (q - 1)F(y) \le (q - 1)(y - 1) = \frac{q-1}{q}(x - q)$, i.e., $q F(x) \le (q - 1)(x - q)$. In particular, if $x = 2^a + 1 > q$, then $F(2^a + 1)/2^a < (q - 1)/q$.</li>
       <li>If distinct odd primes $q_1, \dots, q_s$ divide $x \ge 1$ with $q_i^{v_i} \mid x$, then $F(x) \le x \prod_{i=1}^s ((q_i - 1)/q_i)^{v_i}$.</li>
       <li>Every non-Mersenne odd prime $p$ satisfies $\rho(p) \le 1$. If $5 \mid (p + 1)$, then $\rho(p) \le 8/9$; if $11 \mid (p + 1)$, then $\rho(p) \le 20/21$.</li>
     </ol>
