@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this proof or Lean 4 formalization, please cite it as below."
+title: "Complete Abundancy Bound for Flat Unitary Multiperfect Numbers"
+version: 1.0.0
+date-released: 2027-01-01
+url: "https://udayrathod.com/math"
+license: CC-BY-4.0
+authors:
+  - family-names: Rathod
+    given-names: Udaybhansinh
+    orcid: "https://orcid.org/0009-0005-5042-4586"
+    affiliation: "Independent Researcher, Gujarat, India"
+keywords:
+  - "unitary multiperfect numbers"
+  - "flat numbers"
+  - "unitary perfect numbers"
+  - "abundancy"
+  - "Mersenne primes"
+  - "Lean 4"
+  - "formal verification"
