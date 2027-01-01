@@ -3,6 +3,7 @@ message: "If you use this proof or Lean 4 formalization, please cite it as below
 title: "Complete Abundancy Bound for Flat Unitary Multiperfect Numbers"
 version: 1.0.0
 date-released: 2027-01-01
+doi: 10.5281/zenodo.25867263
 url: "https://udayrathod.com/math"
 license: CC-BY-4.0
 authors:
