@@ -2,6 +2,7 @@
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{booktabs}
+\usepackage{xcolor}
 \usepackage{hyperref}
 
 \hypersetup{
@@ -39,18 +40,18 @@ In this note we prove unconditionally that no flat unitary $k$-perfect number ex
 \section{Introduction}
 For a positive integer $n$, let $\sigma^*(n)$ denote the sum of its positive unitary divisors (divisors $d \mid n$ satisfying $\gcd(d, n/d) = 1$). Because $\sigma^*$ is multiplicative, its value on prime powers is $\sigma^*(p^e) = p^e + 1$ for $e \ge 1$. A positive integer $n$ is \emph{unitary $k$-perfect} (or \emph{unitary multiperfect of abundancy $k$}) if $\sigma^*(n) = kn$ for an integer $k \ge 1$.
 
-Following Broughan and Zhou [2, 3, 5] and Rathod [4], a positive integer $n$ is called \emph{flat} if
+Following Zhou~\cite{zhou2010}, Basdekis~\cite{basdekis2026}, and Rathod~\cite{rathod2027}, a positive integer $n$ is called \emph{flat} if
 \[
   n = 2^a m, \qquad a \ge 0, \quad m \ge 1 \text{ odd and squarefree.}
 \]
-For $k = 2$, S.~W.~Graham [1] proved that the only flat unitary $2$-perfect numbers are $6 = 2 \cdot 3$, $60 = 2^2 \cdot 3 \cdot 5$, and $87{,}360 = 2^6 \cdot 3 \cdot 5 \cdot 7 \cdot 13$. For $k \ge 3$, Hagis [2] showed that any unitary $k$-perfect number (flat or not) must be even, satisfy $n > 10^{102}$, and possess at least $45$ distinct odd prime factors. No unitary $k$-perfect number with $k \ge 3$ is known.
+For $k = 2$, S.~W.~Graham~\cite{graham1989} proved that the only flat unitary $2$-perfect numbers are $6 = 2 \cdot 3$, $60 = 2^2 \cdot 3 \cdot 5$, and $87{,}360 = 2^6 \cdot 3 \cdot 5 \cdot 7 \cdot 13$. For $k \ge 3$, Hagis~\cite{hagis1984} showed that any unitary $k$-perfect number (flat or not) must be even, satisfy $n > 10^{102}$, and possess at least $45$ distinct odd prime factors. No unitary $k$-perfect number with $k \ge 3$ is known.
 
 \begin{theorem}[Main Theorem]\label{thm:main}
 Every flat unitary multiperfect number $n = 2^a m$ ($a \ge 0$, $m \ge 1$ odd and squarefree, $\sigma^*(n) = kn$ for an integer $k \ge 1$) satisfies $k \le 2$. Furthermore, the only such number with $k = 1$ is $n = 1$, and the bound $k \le 2$ is sharp, witnessed by $n \in \{6, 60, 87{,}360\}$.
 \end{theorem}
 
 \begin{corollary}[Complete Classification]\label{cor:class}
-Combined with S.~W.~Graham's theorem [1] for $k = 2$, the complete set of all flat unitary multiperfect numbers for all $k \ge 1$ is $\{1, 6, 60, 87{,}360\}$.
+Combined with S.~W.~Graham's theorem~\cite{graham1989} for $k = 2$, the complete set of all flat unitary multiperfect numbers for all $k \ge 1$ is $\{1, 6, 60, 87{,}360\}$.
 \end{corollary}
 
 \section{The Operator $F$, Mersenne Ceiling, and Lockouts}
@@ -61,7 +62,7 @@ Define the completely multiplicative function $F : \mathbb{N}_{\ge 1} \to \mathb
   F(k) = \frac{F(2^a + 1)}{2^a} \prod_{p \in P} \rho(p).
 \end{equation}
 
-We recall the elementary bounds on $F$ and $\rho$ from [4] (re-proved completely inside \texttt{FlatUnitaryMultiperfect.lean}):
+We recall the elementary bounds on $F$ and $\rho$ from~\cite{rathod2027} (re-proved completely inside \texttt{FlatUnitaryMultiperfect.lean}):
 
 \begin{lemma}[Pointwise Drops and Prime-Divisor Caps]\label{lem:caps}
 \begin{enumerate}
@@ -75,12 +76,12 @@ We recall the elementary bounds on $F$ and $\rho$ from [4] (re-proved completely
 \end{enumerate}
 \end{lemma}
 
-\begin{lemma}[Tight Weierstrass Mersenne Bound, [4]]\label{lem:mersenne}
+\begin{lemma}[Tight Weierstrass Mersenne Bound,~\cite{rathod2027}]\label{lem:mersenne}
 Let $M$ be any finite set of Mersenne primes. Excluding the composite $2^{11} - 1 = 23 \cdot 89$ and bounding the tail $t - 1 \ge 16$ via the finite Weierstrass inequality $\prod_{j \in J}(1 - 2^{-j}) > 1 - 2^{-15} = 32767/32768$ gives
 \[
-  2 \prod_{p \in M} \rho(p) \le 2 \cdot 2 \cdot \frac{4}{3} \cdot \frac{16}{15} \cdot \frac{64}{63} \cdot \frac{4096}{4095} \cdot \frac{32768}{32767} < \frac{3613}{625} = 5.7808 =: B.
+  2 \prod_{p \in M} \rho(p) < 2 \cdot 2 \cdot \frac{4}{3} \cdot \frac{16}{15} \cdot \frac{64}{63} \cdot \frac{4096}{4095} \cdot \frac{32768}{32767} < \frac{3613}{625} = 5.7808 =: B.
 \]
-Consequently, for any flat unitary $k$-perfect number $n = 2^a m$ with $a \ge 1$ and any finite subset $S \subseteq P$ of non-Mersenne primes, combining \eqref{eq:master} with Lemma~\ref{lem:caps}(1) yields
+Consequently, for any flat unitary $k$-perfect number $n = 2^a m$ with $a \ge 1$ and any finite subset $S \subseteq P$ of non-Mersenne primes, combining \eqref{eq:master} with Lemma~\ref{lem:caps}(1) and~(4) yields
 \begin{equation}\label{eq:ineq}
   F(k) < \frac{B}{2} \cdot \frac{F(2^a + 1)}{2^a} \prod_{p \in S} \rho(p) \le \frac{B}{2} \prod_{p \in S} \rho(p), \qquad \frac{B}{2} = \frac{3613}{1250} = 2.8904.
 \end{equation}
@@ -104,11 +105,12 @@ Suppose $m = \prod_{p \in P} p$ with $r = |P| \ge 1$. Since each $p + 1$ is even
 \end{proof}
 
 \section{Proof of Theorem~\ref{thm:main}}
+\begin{proof}
 Let $n = 2^a m$ be a flat unitary $k$-perfect number with $m = \prod_{p \in P} p$ odd and squarefree and $k \ge 1$. If $a = 0$, Lemma~\ref{lem:azero} gives $n = 1$ and $k = 1$. Assume now that $a \ge 1$. First, for $k = 1$, since $2^a + 1 > 2^a$ and $p + 1 > p$, we have $\sigma^*(n) > n$, impossible; thus $n = 1$ is the unique flat unitary $1$-perfect number.
 
 Applying \eqref{eq:ineq} with $S = \emptyset$ gives $F(k) < B/2 = 2.8904$, so $F(k) \le 2$. Since every prime $q$ satisfies $F(q) \ge 2$ (and $F(q) \ge 4$ for $q \ge 5$), any $k \ge 4$ has $F(k) \ge 3$. Thus $k \in \{1, 2, 3\}$. It remains to rule out $k = 3$ (where $F(3) = 2$).
 
-Assume for contradiction that $k = 3$. Then \eqref{eq:master} becomes $(2^a + 1)\prod_{p \in P}(p + 1) = 3 \cdot 2^a \prod_{p \in P} p$.
+Assume for contradiction that $k = 3$. Then $\sigma^*(n) = 3n$ becomes $(2^a + 1)\prod_{p \in P}(p + 1) = 3 \cdot 2^a \prod_{p \in P} p$.
 
 \medskip
 \noindent\textbf{Step 1 ($3 \in P$).} If $3 \notin P$, Lemma~\ref{lem:mersenne} gives $2 = F(3) < B/4 = 1.4452$, a contradiction.
@@ -171,10 +173,11 @@ By Lemma~\ref{lem:lockout}(2)--(3), $5 \nmid (2^a + 1)$ and $11 \nmid (2^a + 1)$
     a contradiction. (Again, with $B = 6$, this bound is $128/63 \approx 2.0317 > 2$, which fails.)
   \end{itemize}
 \end{itemize}
-Every branch leads to a contradiction, so $k \ne 3$. Therefore $k \le 2$ unconditionally. \qed
+Every branch leads to a contradiction, so $k \ne 3$. Therefore $k \le 2$ unconditionally.
+\end{proof}
 
 \section{Sharpness and Standalone Lean 4.36.0 Verification}
-Table~\ref{tab:witnesses} records the exact verification of the three flat unitary $2$-perfect numbers classified by S.~W.~Graham [1], all proved directly inside \texttt{FlatUnitaryMultiperfect.lean}.
+Table~\ref{tab:witnesses} records the exact verification of the three flat unitary $2$-perfect numbers classified by S.~W.~Graham~\cite{graham1989}, all proved directly inside \texttt{FlatUnitaryMultiperfect.lean}.
 
 \begin{table}[ht]
 \centering
@@ -193,20 +196,28 @@ $87{,}360$ & $2^6 \cdot 3 \cdot 5 \cdot 7 \cdot 13$ & $65 \cdot 4 \cdot 6 \cdot 
 
 The entire proof is formally verified in standalone Lean~4.36.0 (\texttt{FlatUnitaryMultiperfect.lean}, 2{,}984 lines, 142{,}094 bytes, 149 declarations, zero external dependencies, zero \texttt{sorry}, zero \texttt{admit}, zero custom axioms, zero \texttt{native\_decide}, zero compiler warnings). All textbook definitions (\texttt{IsPrime}, \texttt{unitaryDivisors}, \texttt{sigmaStar}, \texttt{IsSquarefree}, \texttt{IsFlatUnitaryMultiperfect}) are declared directly at the top of the file.
 
+{\footnotesize
 \begin{verbatim}
 Command: lean FlatUnitaryMultiperfect.lean  (exit code 0, 0 warnings)
 SHA-256: A8635354F0913E6F117268099C984CCB1E6E426C1D2846415905926953C80BD9
-'FlatUnitaryMultiperfect.flat_unitary_abundancy_le_two' depends on axioms: [propext, Classical.choice, Quot.sound]
-'FlatUnitaryMultiperfect.flat_unitary_k_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound]
-'FlatUnitaryMultiperfect.flat_unitary_two_perfect_6' depends on axioms: [propext, Classical.choice, Quot.sound]
-'FlatUnitaryMultiperfect.flat_unitary_two_perfect_60' depends on axioms: [propext, Classical.choice, Quot.sound]
-'FlatUnitaryMultiperfect.flat_unitary_two_perfect_87360' depends on axioms: [propext, Classical.choice, Quot.sound]
-'FlatUnitaryMultiperfect.flat_unitary_abundancy_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatUnitaryMultiperfect.flat_unitary_abundancy_le_two'
+  depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatUnitaryMultiperfect.flat_unitary_k_eq_one'
+  depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatUnitaryMultiperfect.flat_unitary_two_perfect_6'
+  depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatUnitaryMultiperfect.flat_unitary_two_perfect_60'
+  depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatUnitaryMultiperfect.flat_unitary_two_perfect_87360'
+  depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatUnitaryMultiperfect.flat_unitary_abundancy_sharp'
+  depends on axioms: [propext, Classical.choice, Quot.sound]
 \end{verbatim}
+}
 
 \begin{thebibliography}{9}
 \bibitem{graham1989} S.~W.~Graham, \emph{Unitary perfect numbers with squarefree odd part}, Fibonacci Quart. \textbf{27} (1989), no.~4, 317--322.
-\bibitem{hagis1984} P.~Hagis, Jr., \emph{Lower bound for unitary multiperfect numbers}, Fibonacci Quart. \textbf{22} (1984), no.~2, 140--143.
+\bibitem{hagis1984} P.~Hagis, Jr., \emph{Lower bounds for unitary multiperfect numbers}, Fibonacci Quart. \textbf{22} (1984), no.~2, 140--143.
 \bibitem{basdekis2026} J.~Basdekis, \emph{A bound on the abundancy of flat multiperfect numbers}, Figshare preprint (December 2026), DOI: \href{https://doi.org/10.6084/m9.figshare.35304808}{10.6084/m9.figshare.35304808}.
 \bibitem{rathod2027} U.~Rathod, \emph{Proof of Zhou's Conjecture on the Abundancy of Flat Multiperfect Numbers}, Zenodo (January 2027), DOI: \href{https://doi.org/10.5281/zenodo.25865935}{10.5281/zenodo.25865935}.
 \bibitem{zhou2010} Q.~Zhou, \emph{Multiply perfect numbers of low abundancy}, Ph.D. thesis, University of Waikato (2010), Handle: \href{https://hdl.handle.net/10289/4138}{10289/4138}.
