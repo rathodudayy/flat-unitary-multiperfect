@@ -297,6 +297,7 @@ const html = String.raw`<!DOCTYPE html>
   <div class="ams-author">Udaybhansinh Rathod</div>
   <div class="ams-affil">Independent Researcher, Gujarat, India</div>
   <div class="ams-meta-line">
+    DOI: <a href="https://doi.org/10.5281/zenodo.25867263">10.5281/zenodo.25867263</a> &nbsp;&middot;&nbsp;
     ORCID: <a href="https://orcid.org/0009-0005-5042-4586">0009-0005-5042-4586</a> &nbsp;&middot;&nbsp;
     Portal: <a href="https://udayrathod.com/math">udayrathod.com/math</a> &nbsp;&middot;&nbsp;
     Preprint (January 2027)<br/>
